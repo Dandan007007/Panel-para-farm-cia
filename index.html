@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaControl Pro - Gestão de Fluxo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --drogasil: #ce0e2d;
+            --sp: #005696;
+            --leste: #f39c12;
+            --ultra: #1e3799;
+            --success: #00b894;
+            --danger: #d63031;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        body {
+            background: #0f172a; /* Fundo escuro profissional */
+            background-image: radial-gradient(circle at top right, #1e293b, #0f172a);
+            min-height: 100vh;
+            padding: 30px;
+            color: #f8fafc;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: auto;
+        }
+
+        /* Topo com Logos */
+        .brand-header {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .brand-pill {
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Layout Principal */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 30px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 25px;
+        }
+
+        h2 { font-size: 1.2rem; margin-bottom: 20px; color: #fff; }
+
+        /* Form Estilizado */
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-size: 0.75rem; margin-bottom: 6px; color: #94a3b8; font-weight: 600; }
+        
+        input, select {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus { border-color: var(--success); background: rgba(255, 255, 255, 0.1); }
+
+        option { background: #1e293b; }
+
+        .btn-box { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+        .btn {
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+        }
+        .btn-in { background: var(--success); color: white; }
+        .btn-out { background: var(--danger); color: white; }
+        .btn:hover { transform: translateY(-3px); filter: brightness(1.2); }
+
+        /* Tabela Premium */
+        .table-container {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+        th { background: rgba(255, 255, 255, 0.05); padding: 18px; text-align: left; color: #94a3b8; font-size: 0.7rem; text-transform: uppercase; }
+        td { padding: 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.85rem; vertical-align: middle; }
+
+        .tag-farma { padding: 4px 10px; border-radius: 6px; font-size: 0.65rem; font-weight: 800; color: white; }
+        .status-pill { padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; }
+        .status-in { background: rgba(0, 184, 148, 0.1); color: var(--success); border: 1px solid var(--success); }
+        .status-out { background: rgba(214, 48, 49, 0.1); color: var(--danger); border: 1px solid var(--danger); }
+
+        .timestamp { color: #64748b; font-size: 0.75rem; font-family: monospace; }
+
+        @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } .brand-header { grid-template-columns: 1fr 1fr; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="brand-header">
+        <div class="brand-pill" style="background: var(--drogasil)">Drogasil</div>
+        <div class="brand-pill" style="background: var(--sp)">Drog. São Paulo</div>
+        <div class="brand-pill" style="background: var(--leste)">Drogaleste</div>
+        <div class="brand-pill" style="background: var(--ultra)">Ultrafarma</div>
+    </div>
+
+    <div class="main-grid">
+        <div class="glass-card">
+            <h2>Lançar Movimentação</h2>
+            <div class="form-group">
+                <label>Unidade Farmacêutica</label>
+                <select id="farma">
+                    <option value="Drogasil">Drogasil</option>
+                    <option value="Drog. São Paulo">Drogaria São Paulo</option>
+                    <option value="Drogaleste">Drogaleste</option>
+                    <option value="Ultrafarma">Ultrafarma</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Medicamento / Produto</label>
+                <input type="text" id="med" placeholder="Ex: Insulina Lantus">
+            </div>
+            <div class="form-group">
+                <label>Quantidade</label>
+                <input type="number" id="qtd" placeholder="0">
+            </div>
+            <div class="btn-box">
+                <button class="btn btn-in" onclick="registrar('ENTRADA')">Registar Entrada</button>
+                <button class="btn btn-out" onclick="registrar('SAÍDA')">Registar Saída</button>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <h2>Relatório de Fluxo (Entradas e Saídas)</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data e Hora</th>
+                            <th>Farmácia</th>
+                            <th>Medicamento</th>
+                            <th>Operação</th>
+                            <th>Qtd</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaBody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const cores = {
+        'Drogasil': 'var(--drogasil)',
+        'Drog. São Paulo': 'var(--sp)',
+        'Drogaleste': 'var(--leste)',
+        'Ultrafarma': 'var(--ultra)'
+    };
+
+    // Recupera dados do navegador
+    let inventario = JSON.parse(localStorage.getItem('farma_v5_final')) || [];
+
+    function renderizar() {
+        const corpo = document.getElementById('tabelaBody');
+        corpo.innerHTML = '';
+
+        inventario.forEach(reg => {
+            const tr = document.createElement('tr');
+            const statusClass = reg.tipo === 'ENTRADA' ? 'status-in' : 'status-out';
+            
+            tr.innerHTML = `
+                <td class="timestamp">${reg.dataHora}</td>
+                <td><span class="tag-farma" style="background:${cores[reg.farma]}">${reg.farma}</span></td>
+                <td><strong style="color:#fff">${reg.med}</strong></td>
+                <td><span class="status-pill ${statusClass}">${reg.tipo}</span></td>
+                <td style="font-weight:bold; color:#fff">${reg.qtd} un.</td>
+            `;
+            corpo.appendChild(tr);
+        });
+
+        localStorage.setItem('farma_v5_final', JSON.stringify(inventario));
+    }
+
+    function registrar(tipo) {
+        const farma = document.getElementById('farma').value;
+        const med = document.getElementById('med').value;
+        const qtd = document.getElementById('qtd').value;
+        
+        // Captura Data e Hora Exata
+        const agora = new Date();
+        const dataHora = agora.toLocaleDateString('pt-BR') + ' ' + agora.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit', second:'2-digit'});
+
+        if(!med || !qtd) {
+            alert("Erro: Preencha o medicamento e a quantidade.");
+            return;
+        }
+
+        const novoItem = {
+            dataHora,
+            farma,
+            med,
+            qtd,
+            tipo
+        };
+
+        inventario.unshift(novoItem); // Adiciona no topo da lista
+        
+        // Limpa os campos
+        document.getElementById('med').value = '';
+        document.getElementById('qtd').value = '';
+        
+        renderizar();
+    }
+
+    // Inicializa a tabela
+    renderizar();
+</script>
+
+</body>
+</html>
